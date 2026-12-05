@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="완전이론판/완전이론판.vcxproj" Id="a24f5211-00a6-46b5-8dad-632947f12c85" />
+  <Project Path="정렬탐색해싱/정렬탐색해싱.vcxproj" Id="28da2f34-3190-404e-86bf-22298ba157cf" />
+  <Project Path="탐색완전판/탐색완전판.vcxproj" Id="4bab312c-57b1-4b86-bf34-f16fd845d1e5" />
+  <Project Path="해싱완전판/해싱완전판.vcxproj" Id="77e79583-df9c-4ecf-b38e-d1388ba7f1ff" />
+</Solution>
