@@ -1,0 +1,102 @@
+============================================================
+[명품 JAVA Programming 11장] 스윙 컴포넌트 & 메서드 총정리
+============================================================
+
+1. 공통 상위 클래스 메서드
+------------------------------------------------------------
+[JComponent] (모든 스윙 컴포넌트 공통)
+- 색상/폰트: setForeground(Color), setBackground(Color), setFont(Font), setOpaque(boolean)
+- 상태 제어: setEnabled(boolean), setVisible(boolean), setToolTipText(String)
+- 위치/크기: setLocation(int x, int y), setSize(int w, int h), getX(), getY(), getWidth(), getHeight()
+- 화면 갱신: getParent(), getTopLevelAncestor(), revalidate(), repaint()
+
+[AbstractButton] (JButton, JCheckBox, JRadioButton 공통)
+- 정렬: setHorizontalAlignment(int), setVerticalAlignment(int)
+        setHorizontalTextPosition(int), setVerticalTextPosition(int)
+        (상수: SwingConstants.LEFT, CENTER, RIGHT / TOP, BOTTOM)
+- 텍스트/아이콘: setText(String), getText(), setIcon(Icon), getIcon(),
+                 setSelectedIcon(Icon), setRolloverIcon(Icon), setPressedIcon(Icon), setDisabledIcon(Icon)
+- 선택 상태: setSelected(boolean), isSelected(), doClick()
+- 여백/테두리: setMargin(Insets), setBorderPainted(boolean), setContentAreaFilled(boolean), setFocusPainted(boolean)
+- 리스너: addActionListener(ActionListener), addItemListener(ItemListener)
+
+
+2. 컴포넌트별 생성자 및 주요 메서드
+------------------------------------------------------------
+(1) JLabel (레이블)
+- 생성자: JLabel(), JLabel(String text), JLabel(Icon image), JLabel(String text, Icon image, int horizontalAlignment)
+- 메서드: setText(String), getText(), setIcon(Icon), getIcon(), setDisabledIcon(Icon),
+          setHorizontalAlignment(int), setVerticalAlignment(int),
+          setHorizontalTextPosition(int), setVerticalTextPosition(int),
+          setIconTextGap(int gap)
+
+(2) JButton (버튼)
+- 생성자: JButton(), JButton(String text), JButton(Icon icon), JButton(String text, Icon icon)
+- 메서드: AbstractButton의 모든 메서드 사용 (setRolloverIcon, setPressedIcon, setHorizontalAlignment 등)
+
+(3) JCheckBox (체크박스)
+- 생성자: JCheckBox(), JCheckBox(String text), JCheckBox(String text, boolean selected),
+          JCheckBox(Icon icon), JCheckBox(Icon icon, boolean selected),
+          JCheckBox(String text, Icon icon), JCheckBox(String text, Icon icon, boolean selected)
+- 메서드: AbstractButton의 모든 메서드 상속 (setHorizontalAlignment, setSelectedIcon, isSelected, setSelected 등)
+          setBorderPainted(boolean) (이미지 체크박스 사용 시 true 설정하면 선택 테두리 표시)
+
+(4) JRadioButton & ButtonGroup (라디오버튼)
+- JRadioButton 생성자: JRadioButton(), JRadioButton(String text), JRadioButton(String text, boolean selected),
+                       JRadioButton(Icon icon), JRadioButton(Icon icon, boolean selected),
+                       JRadioButton(String text, Icon icon, boolean selected)
+- JRadioButton 메서드: AbstractButton의 모든 메서드 상속 (setHorizontalAlignment, setSelectedIcon, isSelected 등)
+- ButtonGroup 메서드: add(AbstractButton b), remove(AbstractButton b), getSelection(), clearSelection()
+  * 주의: ButtonGroup에 추가하는 것과 별개로 화면 컨테이너(c.add)에도 반드시 추가해야 화면에 보임
+
+(5) JTextField (한 줄 텍스트 입력창)
+- 생성자: JTextField(), JTextField(int columns), JTextField(String text), JTextField(String text, int columns)
+- 메서드: setText(String), getText(), setEditable(boolean),
+          setHorizontalAlignment(int) (JTextField.LEFT, CENTER, RIGHT),
+          setColumns(int), selectAll(), getSelectedText(),
+          addActionListener(ActionListener) (Enter 키 입력 이벤트)
+
+(6) JTextArea (여러 줄 텍스트 입력창)
+- 생성자: JTextArea(), JTextArea(int rows, int columns), JTextArea(String text), JTextArea(String text, int rows, int columns)
+- 메서드: setText(String), getText(), append(String str), insert(String str, int pos),
+          replaceRange(String str, int start, int end), setEditable(boolean),
+          setLineWrap(boolean), setWrapStyleWord(boolean), setRows(int), setColumns(int), getLineCount()
+  * 주의: 스크롤바를 만들려면 new JScrollPane(ta)로 감싸서 컨테이너에 부착
+
+(7) JList<E> (리스트)
+- 생성자: JList(), JList(E[] listData), JList(Vector<? extends E> listData)
+- 메서드: setListData(E[] listData), setListData(Vector<? extends E> listData) (목록 동적 갱신),
+          getSelectedIndex(), getSelectedIndices(), getSelectedValue(), getSelectedValuesList(),
+          setSelectedIndex(int index), setVisibleRowCount(int count),
+          setSelectionMode(int mode) (SINGLE_SELECTION, SINGLE_INTERVAL_SELECTION, MULTIPLE_INTERVAL_SELECTION),
+          addListSelectionListener(ListSelectionListener)
+  * 주의: 스크롤바를 만들려면 new JScrollPane(list)로 감싸서 컨테이너에 부착
+
+(8) JComboBox<E> (콤보박스 / 드롭다운)
+- 생성자: JComboBox(), JComboBox(E[] items), JComboBox(Vector<E> items)
+- 메서드: addItem(E item), insertItemAt(E item, int index),
+          removeItem(Object anObject), removeItemAt(int index), removeAllItems(),
+          getSelectedIndex(), setSelectedIndex(int index),
+          getSelectedItem(), setSelectedItem(Object anObject),
+          getItemCount(), getItemAt(int index),
+          setMaximumRowCount(int count), setEditable(boolean),
+          addActionListener(ActionListener)
+
+(9) JSlider (슬라이더)
+- 생성자: JSlider(), JSlider(int orientation), JSlider(int min, int max),
+          JSlider(int min, int max, int value), JSlider(int orientation, int min, int max, int value)
+          (orientation: JSlider.HORIZONTAL 또는 JSlider.VERTICAL)
+- 메서드: setValue(int n), getValue(), setMinimum(int min), getMinimum(), setMaximum(int max), getMaximum(),
+          setOrientation(int orientation), setMajorTickSpacing(int n), setMinorTickSpacing(int n),
+          setPaintTicks(boolean b), setPaintLabels(boolean b), setPaintTrack(boolean b),
+          setSnapToTicks(boolean b), setInverted(boolean b),
+          addChangeListener(ChangeListener)
+
+
+3. 컴포넌트별 핵심 이벤트 리스너 매칭 요약
+------------------------------------------------------------
+- ActionListener (actionPerformed): JButton, JTextField(엔터), JComboBox(선택) -> e.getSource()
+- ItemListener (itemStateChanged): JCheckBox, JRadioButton -> e.getStateChange() == ItemEvent.SELECTED, e.getItem()
+- ListSelectionListener (valueChanged): JList<E> -> list.getSelectedValue(), list.getSelectedIndex()
+- ChangeListener (stateChanged): JSlider -> slider.getValue()
+============================================================
